@@ -3,7 +3,7 @@
   "productName": "Jiva",
   "version": "0.6.0",
   "private": true,
-  "description": "Jiva: fast voice assistant for Windows and macOS (Hindi, English, Hinglish), with free Groq support. Based on Jiva (MIT).",
+  "description": "Jiva by Devendra Kumar: fast voice assistant for Windows and macOS in Hindi, English and Hinglish, with free Groq support.",
   "author": "Devendra Kumar",
   "main": "app/main.js",
   "scripts": {
