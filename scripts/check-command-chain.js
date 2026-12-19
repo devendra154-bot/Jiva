@@ -7,9 +7,9 @@ const os = require("node:os");
 const assert = require("node:assert/strict");
 const wait = require("node:timers/promises").setTimeout;
 const ffi = require("koffi");
-const folder = fs.mkdtempSync(path.join(os.tmpdir(), "jiwa-chain-"));
+const folder = fs.mkdtempSync(path.join(os.tmpdir(), "jiva-chain-"));
 app.setPath("userData", folder);
-fs.writeFileSync(path.join(folder, "jiwa-sound.txt"), "off");
+fs.writeFileSync(path.join(folder, "jiva-sound.txt"), "off");
 fs.writeFileSync(
   path.join(folder, "preferences.json"),
   JSON.stringify({
@@ -61,7 +61,7 @@ async function mockWindow(name, title) {
   await win.loadURL(
     "data:text/html," +
       encodeURIComponent(
-        "<title>" + title + "</title><p>Jiwa offline focus test</p>",
+        "<title>" + title + "</title><p>Jiva offline focus test</p>",
       ),
   );
   const id = win.getNativeWindowHandle().readBigUInt64LE().toString();
@@ -72,7 +72,7 @@ async function mockWindow(name, title) {
 setTimeout(() => app.exit(2), 90000).unref();
 require("../app/main");
 (async () => {
-  const hub = await until(() => find("jiwa.html"), "dashboard");
+  const hub = await until(() => find("jiva.html"), "dashboard");
   const js = (s) => hub.webContents.executeJavaScript(s);
   await until(
     () =>
@@ -81,10 +81,10 @@ require("../app/main");
       ),
     "controls",
   );
-  const note = await mockWindow("notepad", "Jiwa offline check - Notepad");
+  const note = await mockWindow("notepad", "Jiva offline check - Notepad");
   const video = await mockWindow(
     "chrome",
-    "Jiwa offline check - YouTube - Google Chrome",
+    "Jiva offline check - YouTube - Google Chrome",
   );
   hub.show();
   hub.focus();
@@ -107,15 +107,15 @@ require("../app/main");
   video.focus();
   await wait(200);
   hub.focus();
-  hub.setTitle("Jiwa PR13 offline check");
+  hub.setTitle("Jiva PR13 offline check");
   console.log(
-    "Activate the Jiwa PR13 offline check window to run the focus test.",
+    "Activate the Jiva PR13 offline check window to run the focus test.",
   );
   for (let i = 0; i < 600 && fg() !== id(hub); i++) await wait(100);
   assert.equal(
     fg(),
     id(hub),
-    "Activate Jiwa PR13 offline check before the test.",
+    "Activate Jiva PR13 offline check before the test.",
   );
   await wait(750);
   const send = (text) => js("pilot.send('send'," + JSON.stringify(text) + ")");

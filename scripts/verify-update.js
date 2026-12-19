@@ -1,4 +1,4 @@
-// Check the exact manifest consumed by Jiwa before uploading a build.
+// Check the exact manifest consumed by Jiva before uploading a build.
 const fs = require("node:fs");
 const path = require("node:path");
 const { createHash } = require("node:crypto");

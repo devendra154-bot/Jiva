@@ -108,12 +108,12 @@ const { frontApp } = require("./controls/front");
 const { checkOpened } = require("./open-check");
 const { Desktop } = require("./desktop-state");
 const { Journal } = require("./journal");
-// Jiwa's own windows are never in the list.
+// Jiva's own windows are never in the list.
 const ownNames = () =>
   [
     process.execPath && path.basename(process.execPath),
     app.getName?.(),
-    "app.jiwa.desktop",
+    "app.jiva.desktop",
   ].filter(Boolean);
 let openWindows;
 const desktop = () =>
@@ -154,8 +154,8 @@ const {
 const { language, translate } = require("./i18n");
 let locale = "en";
 const tr = (text, values) =>
-  translate(locale, text, values).replaceAll("Opensky", "Jiwa");
-const jiwa = require("./jiwa");
+  translate(locale, text, values).replaceAll("Opensky", "Jiva");
+const jiva = require("./jiva");
 let hub;
 let visibility;
 const provider = () =>
@@ -235,7 +235,7 @@ let bar,
   live,
   voice = false,
   awaitingMic = false,
-  // When the microphone was muted, or 0. Muted, nothing said leaves Jiwa.
+  // When the microphone was muted, or 0. Muted, nothing said leaves Jiva.
   muted = 0,
   busy = false,
   epoch = 0,
@@ -294,7 +294,7 @@ const ui = (name, data) => {
           done: "Task complete",
           reply: "Response received",
           notice: island?.available
-            ? "Check Jiwa at the top of the screen"
+            ? "Check Jiva at the top of the screen"
             : "Check the floating bar",
           missed: "Try again",
           paused: "Paused for review",
@@ -314,7 +314,7 @@ const status = (text) => {
   doingNow = text;
   ui("status", text);
 };
-// One tap on Space mutes Jiwa while it listens, and another unmutes it. The
+// One tap on Space mutes Jiva while it listens, and another unmutes it. The
 // microphone stays open, so unmuting is instant, but what it hears goes
 // nowhere: not to the AI, the question's answer or the island's voice.
 function setMuted(on) {
@@ -324,8 +324,8 @@ function setMuted(on) {
   ui("muted", on);
   haptic();
 }
-// Jiwa's own key presses reach the same keyboard state as the person's. A
-// Space that Jiwa sends (to pause a video, say) mustn't mute or stop it.
+// Jiva's own key presses reach the same keyboard state as the person's. A
+// Space that Jiva sends (to pause a video, say) mustn't mute or stop it.
 let ownKeysUntil = 0;
 async function ownKeys(send) {
   ownKeysUntil = Infinity;
@@ -341,7 +341,7 @@ function stepNote(text) {
   hub?.notify("step", text);
   island?.ui("status", text);
 }
-// On a MacBook with a notch Jiwa listens and works from the island, and the
+// On a MacBook with a notch Jiva listens and works from the island, and the
 // floating bar opens only when asked for by name: its shortcut or Floating
 // controls. Other Macs and Windows keep the bar.
 function islandReady() {
@@ -355,7 +355,7 @@ function islandListens() {
 function stepAside() {
   if (!bar.isDestroyed() && bar.isVisible() && !bar.isFocused()) bar.hide();
 }
-// The app in front keeps the keyboard while Jiwa listens from the island.
+// The app in front keeps the keyboard while Jiva listens from the island.
 function listenOnIsland() {
   stepAside();
   previous = driver.active?.();
@@ -449,7 +449,7 @@ const guard = new Guard({
     const spoken = await canHearAnswer(proposal.signal);
     const display = shared();
     // With a notch the question drops from the island, unless the bar is up,
-    // or was put aside for a picture and comes back for the question, or Jiwa
+    // or was put aside for a picture and comes back for the question, or Jiva
     // works on another display.
     const notch =
       island?.available &&
@@ -501,7 +501,7 @@ const guard = new Guard({
   reviewMode,
   patchMatches: comparePatch,
 });
-// Jiwa is hands-free unless someone chose to review actions in Settings.
+// Jiva is hands-free unless someone chose to review actions in Settings.
 function reviewMode() {
   return config.reviewMode || "never";
 }
@@ -619,8 +619,8 @@ updates.downloaded = () => metrics.send("update_downloaded");
 updates.announce = (version) => {
   if (!Notification.isSupported()) return;
   const notice = new Notification({
-    title: "Jiwa " + version + " is available",
-    body: "Open Jiwa to review the update.",
+    title: "Jiva " + version + " is available",
+    body: "Open Jiva to review the update.",
   });
   notice.on("click", () => hub?.show());
   notice.show();
@@ -1201,13 +1201,13 @@ function stop(message = "") {
   voice = busy = false;
   awaitingMic = false;
   muted = 0;
-  // The dashboard plays the closing chime and listens for Hey Jiwa again.
+  // The dashboard plays the closing chime and listens for Hey Jiva again.
   if (listened) {
     hub?.notify("ended", "Voice session ended");
     haptic();
   }
   visibility?.restore();
-  presence?.setToolTip("Jiwa");
+  presence?.setToolTip("Jiva");
   globalShortcut.unregister("Escape");
   ui("reset");
   if (message) problem(message);
@@ -1225,7 +1225,7 @@ function finish(message, kind = "done") {
   }
   guard.reset(numbers.active);
   visibility?.restore();
-  presence?.setToolTip(voice ? listeningTip() : "Jiwa");
+  presence?.setToolTip(voice ? listeningTip() : "Jiva");
   disarm();
   busy = false;
   end(kind, message);
@@ -1387,7 +1387,7 @@ function mark(s) {
 async function openProgram(name) {
   if (process.platform === "win32" && name === "chrome") {
     await new Promise((ok, fail) => {
-      const child = require("node:child_process").spawn(jiwa.chrome(), [], {
+      const child = require("node:child_process").spawn(jiva.chrome(), [], {
         detached: true,
         stdio: "ignore",
       });
@@ -1651,7 +1651,7 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
         let directory;
         if (s.text === "choose") {
           const picked = await dialog.showOpenDialog({
-            title: "Where should Jiwa save the screenshot?",
+            title: "Where should Jiva save the screenshot?",
             properties: ["openDirectory", "createDirectory"],
           });
           if (picked.canceled || !picked.filePaths[0])
@@ -1662,7 +1662,7 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
         const file = await taskFiles.save(image, s.text, signal, directory);
         result =
           "Screenshot saved in " +
-          (directory ? "chosen folder" : s.text || "Pictures/Jiwa") +
+          (directory ? "chosen folder" : s.text || "Pictures/Jiva") +
           ": " +
           file;
         stepNote(result);
@@ -1677,7 +1677,7 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
           s.text,
           async () => {
             const picked = await dialog.showOpenDialog({
-              title: "Choose a file for Jiwa",
+              title: "Choose a file for Jiva",
               properties: ["openFile"],
             });
             return picked.canceled ? null : picked.filePaths[0];
@@ -1709,7 +1709,7 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
         if (reviewMode() !== "never") {
           const { response } = await dialog.showMessageBox({
             type: "question",
-            title: "Jiwa",
+            title: "Jiva",
             message: "Attach this file to the current browser page?",
             detail:
               file +
@@ -1790,7 +1790,7 @@ async function execute(steps, localOnly, resolveStep, expectedWindow) {
           if (!localOnly)
             result = [
               result,
-              `${s.text} was already open, so Jiwa switched to it instead of opening another.`,
+              `${s.text} was already open, so Jiva switched to it instead of opening another.`,
             ]
               .filter(Boolean)
               .join(" ");
@@ -2387,7 +2387,7 @@ ipcMain.on("audio", (event, bytes) => {
   }
   if (muted) {
     // A second of silence lets the AI end a turn cut off mid-word. After
-    // that nothing is sent until Jiwa is unmuted.
+    // that nothing is sent until Jiva is unmuted.
     if (!reviewing() && performance.now() - muted < 1000)
       live?.audio(new Uint8Array(bytes?.byteLength || 0));
     return;
@@ -2737,7 +2737,7 @@ async function continueChain(text, after, id) {
   return run(text, after);
 }
 function queueFollowUp(input) {
-  const later = jiwa.followUp.exec(input.trim());
+  const later = jiva.followUp.exec(input.trim());
   if (
     !later ||
     (!busy && !chainTimer) ||
@@ -2752,7 +2752,7 @@ function queueFollowUp(input) {
 }
 function directOpen(text) {
   if (process.platform !== "win32" || isWorkflow(text)) return false;
-  return local(jiwa.splitCommand(text)[0], config.language)?.action === "open";
+  return local(jiva.splitCommand(text)[0], config.language)?.action === "open";
 }
 async function run(input, after) {
   if (after === undefined) {
@@ -2761,7 +2761,7 @@ async function run(input, after) {
   }
   // Do the first part now when it is a command of its own, and the rest after.
   if (!isWorkflow(input)) {
-    const [head, rest] = jiwa.splitCommand(input);
+    const [head, rest] = jiva.splitCommand(input);
     if (rest && local(head, config.language)) {
       input = head;
       chain.unshift(rest);
@@ -2771,7 +2771,7 @@ async function run(input, after) {
   acted = false;
   changedStreak = 0;
   const command = numberCommand(
-    jiwa.translateCommand(input),
+    jiva.translateCommand(input),
     numbers.active,
     config.language,
   );
@@ -3075,7 +3075,7 @@ else
           if (!bar.isDestroyed()) bar.hide();
           island.hide();
         },
-        // A click on the island opens Jiwa itself, not the bar.
+        // A click on the island opens Jiva itself, not the bar.
         open: () => (hub ? hub.show() : show()),
         tr,
       });
@@ -3084,7 +3084,7 @@ else
       bar.on("show", () => island.render());
       bar.on("hide", () => island.render());
     }
-    // Two quick taps on Space turn Jiwa on, and off again. One tap on its
+    // Two quick taps on Space turn Jiva on, and off again. One tap on its
     // own mutes or unmutes it while it listens.
     function updateSpaceWatch() {
       stopSpaceWatch?.();
@@ -3142,7 +3142,7 @@ else
     app.on("activate", (_, visible) => {
       if (setup?.active) return visible ? undefined : setup.returnToWindow();
       if (startedAtLogin && !barReady) return;
-      // With a notch, the Dock opens Jiwa itself; the bar waits to be asked.
+      // With a notch, the Dock opens Jiva itself; the bar waits to be asked.
       if (islandReady() && hub) return hub.show();
       open();
     });
@@ -3175,7 +3175,7 @@ else
       barReady = true;
       if (startedAtLogin && waylandOnly) return;
       if (!waylandOnly) {
-        hub = jiwa.start({
+        hub = jiva.start({
           hidden: startedAtLogin,
           taskSetting: async (op, value, win) => {
             if (op === "spaceShortcuts" && typeof value === "boolean") {
@@ -3196,7 +3196,7 @@ else
             if (op === "chooseFile") {
               taskFiles.current = null;
               const selection = await dialog.showOpenDialog(win, {
-                title: "Choose a file for Jiwa",
+                title: "Choose a file for Jiva",
                 properties: ["openFile"],
               });
               if (!selection.canceled && !busy && !voice)
@@ -3289,7 +3289,7 @@ else
         return setup.open(config.setupStep || "welcome");
       if (process.argv.includes("--settings") && !waylandOnly)
         return choose("settings");
-      // With a notch Jiwa waits at the notch for double Space; the dashboard
+      // With a notch Jiva waits at the notch for double Space; the dashboard
       // has opened, and the bar waits to be asked for.
       if (!islandReady()) visibility.showOnReady(show, voice);
     });
