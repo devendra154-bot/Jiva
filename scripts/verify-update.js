@@ -10,7 +10,7 @@ const [, , platform, arch] = process.argv;
 assert.ok(["win32", "darwin"].includes(platform));
 const mac = platform === "darwin";
 const file =
-  "Jiwa-" +
+  "Jiva-" +
   version +
   (mac ? "-mac-" + arch + ".zip" : "-win-" + arch + "-Setup.exe");
 const manifest = mac ? "latest-mac.yml" : "latest.yml";

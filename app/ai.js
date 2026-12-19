@@ -122,7 +122,7 @@ const services = [
         connection: "groq",
         id: "meta-llama/llama-4-scout-17b-16e-instruct",
         name: "Llama 4 Scout on Groq",
-        detail: "Very fast. Sees the screen. Free tier refills every day.",
+        detail: terra,
       },
     ],
   },
